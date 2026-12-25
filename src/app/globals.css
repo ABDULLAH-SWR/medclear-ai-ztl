@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0b1f33;
+  --color-ink-soft: #44566a;
+  --color-canvas: #f6f8f9;
+  --color-line: #d8e0e5;
+  --color-teal: #0f766e;
+  --color-teal-dark: #0b5a54;
+  --color-teal-tint: #e3f1ef;
+  --color-amber: #b45309;
+  --color-amber-tint: #fbf0e2;
+  --color-red: #b42318;
+  --color-red-tint: #fbe9e7;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { background: #f6f8f9; color: #0b1f33; font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+  button, select, summary, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; border-radius: 4px; }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8; }
+  .panel { @apply rounded-lg border border-line bg-white; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50; }
+  .btn-primary { @apply bg-teal text-white hover:bg-teal-dark; }
+  .btn-secondary { @apply border border-line bg-white text-ink hover:border-ink-soft hover:bg-canvas; }
+  .btn-danger { @apply bg-red text-white hover:opacity-90; }
+  .btn-quiet { @apply text-teal hover:bg-teal-tint; }
+  .input { @apply block min-h-10 w-full rounded-md border border-[#8a9aa8] bg-white px-3 py-2 text-base text-ink placeholder:text-ink-soft sm:text-sm; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .hint { @apply text-sm text-ink-soft; }
+  .link { @apply font-medium text-teal underline underline-offset-2 hover:text-teal-dark; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-ink-soft; }
+  .table td { @apply border-b border-line px-3 py-3 align-top; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

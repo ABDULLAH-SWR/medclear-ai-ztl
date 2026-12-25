@@ -1,0 +1,15 @@
+export const ROUTES = [
+  { href: "/", label: "Home", description: "What MedClear AI does, key numbers and system health" },
+  { href: "/app", label: "Workspace", description: "Submit a case, run the agents and read the decision" },
+  { href: "/demo-user", label: "Clinic demo", description: "Clean approval, fixed return and blocked injection" },
+  { href: "/demo-admin", label: "Director demo", description: "Sign-off, duplicate hold and threshold change" },
+  { href: "/admin", label: "Admin", description: "Agents, threshold, roles, review queue and charts" },
+  { href: "/data", label: "Data and policies", description: "Add policy documents, export data and purge records" },
+  { href: "/security", label: "Security", description: "OWASP status with live redaction and injection testers" },
+  { href: "/audit", label: "Audit ledger", description: "Search, export, verify and tamper-test the ledger" },
+  { href: "/architecture", label: "Architecture", description: "How data moves and where patient data stops" },
+  { href: "/presentation", label: "Presentation", description: "8 slides on the product" },
+  { href: "/pitchdeck", label: "Pitch deck", description: "10 slides on the business case" },
+  { href: "/docs", label: "Docs", description: "Guide, rules, API, governance and limits" },
+  { href: "/prompt", label: "Master prompt", description: "The prompt this app was built from, word for word" },
+] as const;
