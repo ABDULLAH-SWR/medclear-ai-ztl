@@ -20,7 +20,7 @@ const WEB: Row[] = [
   ["A02 Cryptographic Failures", "Partly covered", "The ledger uses SHA-256 hashes, but browser storage is not encrypted."],
   ["A03 Injection", "Partly covered", "There is no database, pages render text through React escaping and CSV export neutralises formulas."],
   ["A04 Insecure Design", "Partly covered", "A rules engine makes each decision and only a person can deny, but the role check runs in the browser."],
-  ["A05 Security Misconfiguration", "Partly covered", "Model keys are read from server environment variables, and no custom security headers are set."],
+  ["A05 Security Misconfiguration", "Partly covered", "Model keys are read from server environment variables, and basic security headers are set. There is no content security policy yet."],
   ["A06 Vulnerable and Outdated Components", "Partly covered", "A lockfile records versions, but the project has no automated dependency scan."],
   ["A07 Identification and Authentication Failures", "Not in this demo", "There are no accounts, passwords or sessions."],
   ["A08 Software and Data Integrity Failures", "Partly covered", "The hash chain detects an edited entry, but someone who can rewrite the whole browser chain can recompute it."],

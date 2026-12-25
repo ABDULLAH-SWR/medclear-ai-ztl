@@ -75,7 +75,7 @@ export function AdminConsole() {
         </div>
       </Section>
 
-      <Section title="Roles" hint="This is a demo role switcher. It is not real access control.">
+      <Section title="Roles" hint="The planned permissions for each role. This demo enforces only two of them: case decisions, and changes to agents and threshold. The role switcher is not real access control.">
         <div className="overflow-x-auto">
           <table className="table">
             <thead><tr><th scope="col">Permission</th>{ROLES.map((r) => <th key={r} scope="col">{PERSONAS[r].name}<span className="block font-normal">{r}</span></th>)}</tr></thead>
@@ -99,10 +99,10 @@ export function AdminConsole() {
                 <YAxis fontSize={12} width={44} label={{ value: "Cases", angle: -90, position: "insideLeft", fontSize: 12 }} />
                 <Tooltip />
                 <Legend verticalAlign="top" />
-                <Bar dataKey="autoApproved" name="Approved by AI" stackId="a" fill="#0F766E" />
-                <Bar dataKey="humanReview" name="Human review" stackId="a" fill="#B45309" />
-                <Bar dataKey="returned" name="Returned" stackId="a" fill="#64798C" />
-                <Bar dataKey="blocked" name="Blocked" stackId="a" fill="#B42318" />
+                <Bar dataKey="autoApproved" name="Approved by AI" stackId="a" isAnimationActive={false} fill="#0F766E" />
+                <Bar dataKey="humanReview" name="Human review" stackId="a" isAnimationActive={false} fill="#B45309" />
+                <Bar dataKey="returned" name="Returned" stackId="a" isAnimationActive={false} fill="#64798C" />
+                <Bar dataKey="blocked" name="Blocked" stackId="a" isAnimationActive={false} fill="#B42318" />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -120,7 +120,7 @@ export function AdminConsole() {
                 <YAxis fontSize={12} width={44} domain={[50, 100]} label={{ value: "Percent", angle: -90, position: "insideLeft", fontSize: 12 }} />
                 <Tooltip />
                 <Legend verticalAlign="top" />
-                <Line dataKey="firstPass" name="First-pass completeness (%)" stroke="#0F766E" strokeWidth={2} />
+                <Line dataKey="firstPass" name="First-pass completeness (%)" stroke="#0F766E" strokeWidth={2} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           )}
