@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PitchDeck } from "@/components/showcase/Decks";
 
 export const metadata: Metadata = { title: "Pitch deck" };
 
 export default function Page() {
-  return <div className="page"><PageHeader title="Pitch deck" /></div>;
+  return <PitchDeck />;
 }

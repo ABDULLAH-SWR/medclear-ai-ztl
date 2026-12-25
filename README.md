@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MedClear AI
 
-## Getting Started
+Prior authorization with human control. Clinics submit treatment requests, agents check them against coverage policies, and people decide the risky cases.
 
-First, run the development server:
+**AI can approve, return, or escalate. Only a human can deny.**
+
+All data is synthetic. Not medical advice.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Optional environment variables (for example in `.env.local`, which is not committed):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `GEMINI_API_KEY`
+- `GROQ_API_KEY`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without keys the app runs in Fallback Mode and answers from the rules.
 
-## Learn More
+```bash
+npm run golden   # decision tests, no model needed
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app` pages and API routes
+- `src/lib/ai` rules engine, orchestrator, model calls, redaction
+- `src/lib` store, seed data, hash chain
+- `src/components` shared, workspace, governance and showcase components
+- `docs/GOVERNANCE.md` governance notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Model cascade
 
-## Deploy on Vercel
+Rules run first and choose the decision. The model only writes the explanation.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. `gemini-3.8-flash`
+2. `gemini-3.5-flash-lite`
+3. `openai/gpt-oss-20b` on Groq
+4. Rules-only fallback
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Output that changes the case ID, decision, scores, amount or citations is rejected. Blocked injections never reach a model.
+
+## Limits
+
+- Data is stored in the browser. There is no database and no login.
+- The role switcher is a demo aid, not access control.
+- Redaction and injection shields use English patterns and can miss new attacks.
+- Residency, retention and zero-training settings are simulated policy controls.
+- The ledger shows tampering, but someone who controls the browser could rebuild the chain.
+- Outcome figures (3.2 days to under 1 minute, 61% to 92% completeness) are a simulated baseline.
