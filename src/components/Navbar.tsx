@@ -35,46 +35,50 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-h-10 items-center gap-2 text-base font-bold">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 text-lg font-bold">
           <ShieldCheck className="size-5 text-teal" aria-hidden /> MedClear AI
         </Link>
-        <nav aria-label="Main" className="hidden items-center lg:flex">
+        <nav aria-label="Main" className="hidden h-full items-stretch gap-6 lg:flex">
           {ROUTES.filter((r) => MAIN.includes(r.href)).map((r) => (
             <Link key={r.href} href={r.href} aria-current={pathname === r.href ? "page" : undefined}
-              className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-canvas ${pathname === r.href ? "text-teal" : "text-ink-soft"}`}>
+              className={`flex items-center border-b-2 pt-0.5 text-sm font-medium transition-colors duration-150 ${pathname === r.href ? "border-teal text-ink" : "border-transparent text-ink-soft hover:border-line hover:text-ink"}`}>
               {r.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <span className="hidden sm:block"><EngineBadge engine={state.lastEngine?.engine ?? health} model={state.lastEngine?.modelUsed} /></span>
-          <div ref={menu} className="relative">
-            <button type="button" className="btn btn-secondary px-3" aria-expanded={open} aria-controls="quick-nav" onClick={() => setOpen(!open)}>
-              <Compass className="size-4" aria-hidden /> <span>Judge Quick-Nav</span> <ChevronDown className="size-4" aria-hidden />
-            </button>
-            {open && (
-              <div id="quick-nav" className="absolute right-0 mt-2 max-h-[75vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-line bg-white p-2 shadow-lg">
-                {ROUTES.map((r) => (
-                  <Link key={r.href} href={r.href} onClick={() => setOpen(false)} aria-current={pathname === r.href ? "page" : undefined}
-                    className={`block rounded-md px-3 py-2 hover:bg-canvas ${pathname === r.href ? "bg-teal-tint" : ""}`}>
-                    <span className="block text-sm font-semibold">{r.label}</span>
-                    <span className="block text-sm text-ink-soft">{r.description}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+        <div ref={menu} className="relative ml-auto">
+          <button type="button" className="btn btn-secondary px-3 whitespace-nowrap" aria-expanded={open} aria-controls="quick-nav" onClick={() => setOpen(!open)}>
+            <Compass className="size-4" aria-hidden /> Judge Quick-Nav <ChevronDown className={`size-4 transition-transform duration-150 ${open ? "rotate-180" : ""}`} aria-hidden />
+          </button>
+          {open && (
+            <div id="quick-nav" className="absolute right-0 mt-2 grid max-h-[75vh] w-[min(40rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-line bg-white p-2 shadow-lg sm:grid-cols-2">
+              {ROUTES.map((r) => (
+                <Link key={r.href} href={r.href} onClick={() => setOpen(false)} aria-current={pathname === r.href ? "page" : undefined}
+                  className={`block rounded-md px-3 py-2 hover:bg-canvas ${pathname === r.href ? "bg-teal-tint" : ""}`}>
+                  <span className="block text-sm font-semibold">{r.label}</span>
+                  <span className="block text-sm text-ink-soft">{r.description}</span>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="flex w-full items-center gap-2 sm:w-auto">
-          <UserRound className="size-4 shrink-0 text-ink-soft" aria-hidden />
-          <label htmlFor="role" className="sr-only">Current role</label>
-          <select id="role" className="input min-w-0 flex-1 sm:w-60" value={state.role} onChange={(e) => setRole(e.target.value as Role)}>
+      </div>
+      <div className="border-t border-line bg-canvas">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-1.5 sm:px-6 lg:px-8">
+          <label htmlFor="role" className="flex shrink-0 items-center gap-2 text-sm text-ink-soft">
+            <UserRound className="size-4" aria-hidden /><span className="sr-only sm:not-sr-only">Viewing as</span>
+          </label>
+          <select id="role" className="input min-h-9 min-w-0 flex-1 truncate py-1 sm:max-w-72" value={state.role} onChange={(e) => setRole(e.target.value as Role)}>
             {(Object.keys(PERSONAS) as Role[]).map((r) => <option key={r} value={r}>{PERSONAS[r].name} ({r})</option>)}
           </select>
-          <button type="button" className="btn btn-secondary px-3" title="Reset Demo Data" onClick={() => { resetDemo(); toast("Demo data is back to its starting state."); }}>
-            <RotateCcw className="size-4" aria-hidden /> <span className="sr-only xl:not-sr-only">Reset Demo Data</span>
-          </button>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <span className="hidden sm:block"><EngineBadge engine={state.lastEngine?.engine ?? health} model={state.lastEngine?.modelUsed} /></span>
+            <span className="sm:hidden"><EngineBadge engine={state.lastEngine?.engine ?? health} compact /></span>
+            <button type="button" className="btn btn-quiet min-h-9 px-2" title="Reset Demo Data" onClick={() => { resetDemo(); toast("Demo data is back to its starting state."); }}>
+              <RotateCcw className="size-4" aria-hidden /> <span className="sr-only sm:not-sr-only">Reset Demo Data</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

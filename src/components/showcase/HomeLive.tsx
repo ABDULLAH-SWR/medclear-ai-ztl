@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { CircleAlert, CircleCheck, Clock } from "lucide-react";
 import { EngineBadge } from "@/components/ui/Badges";
-import { Section } from "@/components/ui/PageHeader";
 import { needsHuman, useStore } from "@/lib/store";
 
 interface Health {
@@ -38,31 +37,32 @@ export function HomeLive() {
   ];
 
   return (
-    <>
-      <Section title="Live numbers" hint="Synthetic demo data held in this browser. The figures change as you work through cases.">
-        <dl className="grid grid-cols-2 gap-4 md:grid-cols-5">
+    <section aria-labelledby="numbers" className="panel grid divide-y divide-line lg:grid-cols-[1.6fr_1fr] lg:divide-x lg:divide-y-0">
+      <div className="min-w-0 p-6">
+        <h2 id="numbers" className="rule-title">Live numbers</h2>
+        <p className="hint mt-1">Synthetic data held in this browser. The first three change as you work.</p>
+        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
           {figures.map(([label, value]) => (
-            <div key={label} className="min-w-0 border-l-2 border-line pl-3">
-              <dt className="hint">{label}</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{hydrated ? value : "..."}</dd>
+            <div key={label} className="min-w-0">
+              <dt className="text-sm text-ink-soft">{label}</dt>
+              <dd className="text-2xl font-semibold">{hydrated ? value : "..."}</dd>
             </div>
           ))}
         </dl>
-      </Section>
-      <Section title="System health" hint="Read from /api/health when this page opens.">
-        <div aria-live="polite" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {health === null && <span className="inline-flex items-center gap-2"><Clock className="size-4" aria-hidden />Checking system health</span>}
-          {health === "error" && <span className="inline-flex items-center gap-2 text-red"><CircleAlert className="size-4" aria-hidden />Health check failed. Reload the page to try again.</span>}
-          {health !== null && health !== "error" && (
-            <>
-              <span className="inline-flex items-center gap-2"><CircleCheck className="size-4 text-teal" aria-hidden />Status: {health.status}</span>
-              <EngineBadge engine={health.engine} />
-              <span>Gemini key: {health.providers.gemini ? "configured" : "not configured"}</span>
-              <span>Groq key: {health.providers.groq ? "configured" : "not configured"}</span>
-            </>
-          )}
-        </div>
-      </Section>
-    </>
+      </div>
+      <div className="min-w-0 p-6" aria-live="polite">
+        <h2 className="rule-title">System health</h2>
+        {health === null && <p className="mt-5 flex items-center gap-2"><Clock className="size-4" aria-hidden />Checking system health</p>}
+        {health === "error" && <p className="mt-5 flex items-center gap-2 text-red"><CircleAlert className="size-4 shrink-0" aria-hidden />Health check failed. Reload the page to try again.</p>}
+        {health !== null && health !== "error" && (
+          <dl className="mt-3 divide-y divide-line text-sm">
+            <div className="flex items-center justify-between gap-3 py-2"><dt className="text-ink-soft">API</dt><dd className="flex items-center gap-1.5 font-medium text-teal"><CircleCheck className="size-4" aria-hidden />Working</dd></div>
+            <div className="flex items-center justify-between gap-3 py-2"><dt className="text-ink-soft">Engine</dt><dd><EngineBadge engine={health.engine} /></dd></div>
+            <div className="flex items-center justify-between gap-3 py-2"><dt className="text-ink-soft">Gemini key</dt><dd className="font-medium">{health.providers.gemini ? "Configured" : "Not configured"}</dd></div>
+            <div className="flex items-center justify-between gap-3 py-2"><dt className="text-ink-soft">Groq key</dt><dd className="font-medium">{health.providers.groq ? "Configured" : "Not configured"}</dd></div>
+          </dl>
+        )}
+      </div>
+    </section>
   );
 }

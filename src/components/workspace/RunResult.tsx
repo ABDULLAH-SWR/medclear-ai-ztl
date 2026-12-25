@@ -22,10 +22,10 @@ export function RunResult({ result }: { result: AgentRunResponse | null }) {
         <EngineBadge engine={result.engine} model={result.modelUsed} />
         {v.decision !== "INFO_ONLY" && <span className="text-sm font-semibold">{v.caseId}</span>}
       </div>
-      <p className="text-sm whitespace-pre-line break-words">{result.answer}</p>
+      <p className="max-w-prose text-base whitespace-pre-line break-words">{result.answer}</p>
       {v.decision !== "INFO_ONLY" && (
         <>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-y border-line py-3 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-3 sm:grid-cols-4 xl:grid-cols-7">
             {scores.map(([label, value]) => (
               <div key={label}><dt className="text-sm text-ink-soft">{label}</dt><dd className="text-lg font-semibold">{value}</dd></div>
             ))}

@@ -17,7 +17,8 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 5rem; }
+  html { scroll-padding-top: 7.5rem; accent-color: #0f766e; }
+  ::selection { background: #0f766e; color: #fff; }
   body { background: #f6f8f9; color: #0b1f33; font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
   button, select, summary, [role="button"] { cursor: pointer; }
@@ -28,18 +29,24 @@
 @layer components {
   .page { @apply mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8; }
   .panel { @apply rounded-lg border border-line bg-white; }
-  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors duration-150 active:translate-y-px disabled:translate-y-0 disabled:opacity-50; }
   .btn-primary { @apply bg-teal text-white hover:bg-teal-dark; }
   .btn-secondary { @apply border border-line bg-white text-ink hover:border-ink-soft hover:bg-canvas; }
-  .btn-danger { @apply bg-red text-white hover:opacity-90; }
+  .btn-danger { @apply bg-red text-white hover:bg-[#8f1c13]; }
   .btn-quiet { @apply text-teal hover:bg-teal-tint; }
   .input { @apply block min-h-10 w-full rounded-md border border-[#8a9aa8] bg-white px-3 py-2 text-base text-ink placeholder:text-ink-soft sm:text-sm; }
   .label { @apply mb-1 block text-sm font-medium text-ink; }
   .hint { @apply text-sm text-ink-soft; }
-  .link { @apply font-medium text-teal underline underline-offset-2 hover:text-teal-dark; }
+  .link { @apply font-medium text-teal underline decoration-teal/40 underline-offset-4 transition-colors duration-150 hover:text-teal-dark hover:decoration-teal-dark; }
+  .rule-title { @apply text-xl font-semibold; }
   .table { @apply w-full text-left text-sm; }
   .table th { @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-ink-soft; }
   .table td { @apply border-b border-line px-3 py-3 align-top; }
+  .table tbody tr:last-child > * { @apply border-b-0; }
+}
+
+@media (pointer: coarse) {
+  .btn, .input { min-height: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

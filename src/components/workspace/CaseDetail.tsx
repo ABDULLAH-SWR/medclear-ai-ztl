@@ -47,11 +47,11 @@ export function CaseDetail({ c }: { c: PACase }) {
   return (
     <div className="panel min-w-0 space-y-4 p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="mr-2 text-lg font-semibold">{c.id}</h2>
+        <h2 className="mr-2 text-xl font-semibold">{c.id}: {RULES[c.procedureCode]?.name ?? c.procedureCode}</h2>
         <StatusBadge status={c.status} />
         <UrgencyBadge urgency={c.urgency} />
       </div>
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 text-sm md:grid-cols-3 xl:grid-cols-4">
         {facts.map(([k, v]) => <div key={k} className="min-w-0 break-words"><dt className="text-ink-soft">{k}</dt><dd className="font-medium">{v}</dd></div>)}
       </dl>
       <p className="text-sm"><strong>Evidence attached:</strong> {c.evidence.map(evidenceLabel).join(", ") || "None"}</p>

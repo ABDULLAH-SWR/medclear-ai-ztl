@@ -43,7 +43,8 @@ export function StatusBadge({ status }: { status: CaseStatus }) {
 export function UrgencyBadge({ urgency }: { urgency: Urgency }) {
   return <Badge icon={Clock} tone={urgency === "EMERGENT" ? "red" : urgency === "EXPEDITED" ? "amber" : "plain"}>{urgency[0] + urgency.slice(1).toLowerCase()}</Badge>;
 }
-export function EngineBadge({ engine, model }: { engine: "live" | "fallback" | null; model?: string }) {
+export function EngineBadge({ engine, model, compact }: { engine: "live" | "fallback" | null; model?: string; compact?: boolean }) {
+  if (compact) return <Badge icon={engine === "live" ? Radio : Cpu} tone={engine === "live" ? "teal" : "plain"}>{engine === "live" ? "Live" : engine ? "Fallback" : "Checking"}</Badge>;
   if (!engine) return <Badge icon={Cpu}>Checking engine</Badge>;
   return engine === "live" ? <Badge icon={Radio} tone="teal">Live Model{model ? ` (${model})` : " ready"}</Badge> : <Badge icon={Cpu}>Fallback Mode</Badge>;
 }

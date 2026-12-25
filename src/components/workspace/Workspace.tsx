@@ -37,6 +37,12 @@ export function Workspace() {
   const list = state.cases.filter((c) => (filter === "ALL" || c.status === filter) && `${c.id} ${c.procedureCode} ${RULES[c.procedureCode]?.name ?? ""} ${c.provider} ${c.facility}`.toLowerCase().includes(q));
   const current = state.cases.find((c) => c.id === selected) ?? state.cases[0];
 
+  const pick = (id: string) => {
+    setSelected(id);
+    // On a small screen the details sit below the list, so bring them into view.
+    if (window.innerWidth < 1024) document.getElementById("case-detail")?.scrollIntoView();
+  };
+
   const submitText = async (e: FormEvent) => {
     e.preventDefault();
     if (!ask.trim()) return;
@@ -103,19 +109,20 @@ export function Workspace() {
 
       <div role="tabpanel" id="panel-Cases" aria-labelledby="tab-Cases" hidden={tab !== "Cases"}>
         {intake && <Section title="New case"><IntakeForm onSubmit={submitIntake} busy={busy === "intake"} /></Section>}
-        <Section title="Ask or run by ID" hint="Type a case ID such as PA-2045 to run it, or ask a policy question.">
-          <form onSubmit={submitText} className="flex flex-col gap-2 sm:flex-row sm:items-end">
-            <div className="min-w-0 flex-1"><label className="label" htmlFor="ask">Question or case ID</label><input id="ask" className="input" value={ask} onChange={(e) => setAsk(e.target.value)} /></div>
+        <div className="mb-6">
+          <form onSubmit={submitText} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <label className="shrink-0 text-sm font-medium" htmlFor="ask">Ask a policy question, or run a case by ID</label>
+            <input id="ask" className="input min-w-0 flex-1" placeholder="When does a gap exception apply?" value={ask} onChange={(e) => setAsk(e.target.value)} />
             <button type="submit" className="btn btn-secondary" disabled={!ask.trim() || busy !== null || !hydrated}>{busy === "ask" ? "Running" : "Send"}</button>
           </form>
           {answer && (
-            <div className="mt-4 space-y-4">
+            <div className="panel mt-4 space-y-4 px-5 pb-5">
               <RunResult result={answer} />
               <TraceTimeline trace={answer.trace} />
               <button type="button" className="btn btn-quiet" onClick={() => setAnswer(null)}>Clear answer</button>
             </div>
           )}
-        </Section>
+        </div>
         <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <div className="min-w-0 space-y-3">
             <div><label className="label" htmlFor="search">Search cases</label><input id="search" type="search" className="input" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
@@ -128,7 +135,7 @@ export function Workspace() {
             <ul className="panel max-h-96 divide-y divide-line overflow-y-auto lg:max-h-[70vh]">
               {list.map((c) => (
                 <li key={c.id}>
-                  <button type="button" data-testid={`case-${c.id}`} aria-pressed={c.id === current?.id} onClick={() => setSelected(c.id)} className={`w-full px-3 py-3 text-left hover:bg-canvas ${c.id === current?.id ? "bg-teal-tint" : ""}`}>
+                  <button type="button" data-testid={`case-${c.id}`} aria-pressed={c.id === current?.id} onClick={() => pick(c.id)} className={`w-full px-3 py-3 text-left hover:bg-canvas ${c.id === current?.id ? "bg-teal-tint" : ""}`}>
                     <span className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">{c.id}</span><StatusBadge status={c.status} /></span>
                     <span className="mt-1 block text-sm">{RULES[c.procedureCode]?.name ?? c.procedureCode}, {money(c.amount)}</span>
                   </button>
@@ -137,7 +144,7 @@ export function Workspace() {
               {!list.length && <li className="p-3 text-sm text-ink-soft">No cases match. Clear the search or pick another status.</li>}
             </ul>
           </div>
-          {current && <CaseDetail key={current.id} c={current} />}
+          <div id="case-detail" className="min-w-0">{current && <CaseDetail key={current.id} c={current} />}</div>
         </div>
       </div>
       <div role="tabpanel" id="panel-Memory" aria-labelledby="tab-Memory" hidden={tab !== "Memory"}><MemoryPanel /></div>
