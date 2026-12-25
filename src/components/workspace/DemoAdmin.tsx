@@ -66,7 +66,7 @@ export function DemoAdmin() {
     if (!result || !c) return <p className="hint">Not run yet.</p>;
     return (
       <div className="space-y-5" aria-live="polite">
-        <RunResult result={result} />
+        <RunResult result={result} brief={needsHuman(c)} />
         {needsHuman(c) ? <ApprovalQueue caseId={c.id} /> : (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <StatusBadge status={c.status} />

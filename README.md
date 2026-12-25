@@ -6,6 +6,8 @@ Prior authorization with human control. Clinics submit treatment requests, agent
 
 All data is synthetic. Not medical advice.
 
+Live demo: https://medclear-ai-ztl.vercel.app
+
 ## Run it
 
 ```bash

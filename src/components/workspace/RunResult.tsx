@@ -5,7 +5,8 @@ import { evidenceLabel } from "@/lib/ai/engine";
 import { useStore } from "@/lib/store";
 import type { AgentRunResponse } from "@/types/domain";
 
-export function RunResult({ result }: { result: AgentRunResponse | null }) {
+/** `brief` leaves out the reasons and next steps when the review queue below already shows them. */
+export function RunResult({ result, brief }: { result: AgentRunResponse | null; brief?: boolean }) {
   const { state } = useStore();
   if (!result) return null;
   const v = result.safetyVerdict;
@@ -13,7 +14,7 @@ export function RunResult({ result }: { result: AgentRunResponse | null }) {
   const added = new Set(state.kbDocs.filter((d) => d.source === "user").map((d) => d.id));
   const scores: [string, string | number][] = [
     ["Confidence", s.confidence], ["Evidence (E)", s.E], ["Code match (K)", s.K], ["Freshness (F)", s.F],
-    ["Network (N)", s.N], ["Duplicate risk (D)", s.D], ["Price / benchmark", `${s.costRatio.toFixed(2)}x`],
+    ["Network (N)", s.N], ["Duplicate risk (D)", s.D], ["Price ratio", `${s.costRatio.toFixed(2)}x`],
   ];
   return (
     <div className="min-w-0 space-y-4 border-t border-line pt-4" data-testid="run-result" data-decision={v.decision}>
@@ -30,7 +31,7 @@ export function RunResult({ result }: { result: AgentRunResponse | null }) {
               <div key={label}><dt className="text-sm text-ink-soft">{label}</dt><dd className="text-lg font-semibold">{value}</dd></div>
             ))}
           </dl>
-          {v.reasons.length > 0 && (
+          {!brief && v.reasons.length > 0 && (
             <ul className="list-disc space-y-1 pl-5 text-sm">{v.reasons.map((r) => <li key={r.code}>{r.message} <span className="text-ink-soft">[{r.policy}]</span></li>)}</ul>
           )}
           {v.missingEvidence.length > 0 && <p className="text-sm"><strong>Missing evidence:</strong> {v.missingEvidence.map(evidenceLabel).join(", ")}</p>}
@@ -38,7 +39,7 @@ export function RunResult({ result }: { result: AgentRunResponse | null }) {
           <p className="text-sm">
             <strong>Deadline:</strong> decide within {v.slaHours} hours. <strong>Network gap exception:</strong> {v.gapEligible ? "may apply" : "does not apply"}.
           </p>
-          {v.nextSteps.length > 0 && (
+          {!brief && v.nextSteps.length > 0 && (
             <div><h4 className="text-sm font-semibold">Next steps</h4><ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{v.nextSteps.map((n) => <li key={n}>{n}</li>)}</ul></div>
           )}
         </>

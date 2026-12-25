@@ -50,6 +50,7 @@ export default function Page() {
         </div>
         <div className="panel min-w-0 px-5 pt-4 pb-1">
           <h2 className="font-semibold">Five requests, five outcomes</h2>
+          <p className="hint">Results from the rules engine on synthetic cases.</p>
           <ul className="mt-2 divide-y divide-line">
             {decisions().map(({ c, why, decision }) => (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
